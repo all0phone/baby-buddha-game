@@ -716,7 +716,7 @@ setInterval(()=>{if(!ac||!S.snd||!MU.cur||!MU.bus||document.hidden||ac.state!=="
 document.addEventListener("visibilitychange",()=>{if(!ac)return;try{if(document.hidden)ac.suspend();else ac.resume();}catch(e){}});
 
 /* 녹음한 배경음·목소리 (ElevenLabs 로 새로 만든 우리 곡·대사). 곡은 단계에 들어갈 때 그때그때 받아요. 못 받으면 위 국악 엔진이 그대로 대신해요 */
-const BGMURL="https://cqqodtjtriiawxhpaaql.supabase.co/storage/v1/object/public/game/bb/audio/";
+const BGMURL="https://all0phone.github.io/baby-buddha-game/bb/audio/"; /* 2026-12-06 사장님 "수파베이스 → 깃허브로 옮기고 용량 비워" */
 const BUF={},LOADING={};
 function bgmFile(id){if(!id)return null;if(id==="title")return "title";if(id==="map")return "calm";if(id==="gacha"||id==="endless")return "up";if(id==="boss")return "boss";if(id[0]==="s"){const n=+id.slice(1);return n===9?"boss":n%2?"up":"calm";}return null;}
 function loadBuf(k){if(BUF[k]||LOADING[k]||!ac||!window.fetch||S.fileBgm===false)return;LOADING[k]=1;fetch(BGMURL+k+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{BUF[k]=buf;MU.files=(MU.files||0)+1;if(k==="bgm_"+bgmFile(MU.cur))playFile();}).catch(()=>{MU.ferr=(MU.ferr||0)+1;});}
